@@ -2,6 +2,23 @@
 
 [ZPTE](../php-template-engine) 是 Zandy_Template 模板引擎的模板语言（`<!--{if $x}-->…<!--{/if}-->` 逻辑标签 + `{$var|filter}` 输出）。本仓库为 **Vim / Neovim** 提供语法高亮、文件类型检测与块指令缩进，对应引擎 v1.15.0 的编辑器支持项（E9）。
 
+## 推荐路径：Neovim 用户请直接接 LSP（业界标准）
+
+ZPTE 的语义能力（诊断/补全/悬停/定义）由 **zpte-language-server** 统一供给。
+**Neovim 用户推荐 nvim-lspconfig 直接接入**（高亮已有 nvim-treesitter 生态可选）：
+
+```lua
+-- Neovim：nvim-lspconfig 三行接入
+local lspconfig = require("lspconfig")
+lspconfig.util.on_setup = lspconfig.util.add_hook_before(lspconfig.util.on_setup, function() end)
+-- 手动注册（zpte 无内置配置时）：
+vim.lsp.start({ name = "zpte", cmd = { "/path/to/zpte-language-server/bin/zpte-lsp" },
+  filetypes = { "zpte", "html" } })
+```
+
+本仓库的 syntax/zpte.vim 面向 **Vim 8 传统生态**（无 LSP client 环境）的
+高亮兜底——语义能力请接 LSP。
+
 ## 仓库结构
 
 ```
