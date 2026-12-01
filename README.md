@@ -1,0 +1,68 @@
+# zpte-vim — ZPTE 模板语言的 Vim / Neovim 语法支持
+
+[ZPTE](../php-template-engine) 是 Zandy_Template 模板引擎的模板语言（`<!--{if $x}-->…<!--{/if}-->` 逻辑标签 + `{$var|filter}` 输出）。本仓库为 **Vim / Neovim** 提供语法高亮、文件类型检测与块指令缩进，对应引擎 v1.15.0 的编辑器支持项（E9）。
+
+## 仓库结构
+
+```
+zpte-vim/
+├── syntax/zpte.vim    # 语法高亮（region 嵌套：输出嵌在逻辑标签参数内、literal 全透传）
+├── ftdetect/zpte.vim  # 文件类型检测（*.zpte / *.zpte.htm）
+├── indent/zpte.vim    # 块指令缩进（开块 +1，闭标签/分支标签 -1）
+└── README.md
+```
+
+## 高亮映射（Vim 标准组）
+
+| 语法元素 | 高亮组 | 说明 |
+|---|---|---|
+| 模板注释 `<!--{* … *}-->` | `Comment` | 编译期剥离 |
+| 逻辑标签定界符 `<!--{` `}-->` | `Delimiter` | 含 `-` 空白修剪修饰符 |
+| 指令名（if/loop/…/cache 全集） | `Keyword` | 多段名（loop-else 等）取最长匹配 |
+| is 测试 `is [not] <类型>` | `Keyword` | 11 种类型整词识别，island/is_open 不误判 |
+| 输出变量 `{$expr}` | `Identifier` | 可嵌套在逻辑标签参数内（如 seo_meta） |
+| `{time}` / `{now}` | `Number` | syn keyword，同位优先于常量匹配 |
+| `{date}` / `{echo}` / `{LANG}` | `Function` | `{date "fmt"}` 的格式串为 `String` |
+| `{CONST_NAME}` | `Constant` | 全大写 + 下划线 |
+| `\|` 管道与过滤器名 | `Operator` / `Function` | 过滤器参数（`:` 后）为 `String` |
+| literal / php 块 | 不着色 | 内容全部透传（contains=NONE），与引擎语义一致 |
+
+指令 / 过滤器 / is 类型清单与 `zpte-vscode/data/zpte.json` 数据源对齐（各自硬编码于语法规则，不复制数据文件）。
+
+## 安装
+
+### 方式一：vim-plug
+
+```vim
+Plug 'zandy/zpte-vim'
+```
+
+### 方式二：原生包管理（Vim 8+ / Neovim）
+
+```bash
+# Vim
+git clone https://github.com/zandy/zpte-vim ~/.vim/pack/vendor/start/zpte-vim
+# Neovim
+git clone https://github.com/zandy/zpte-vim ~/.local/share/nvim/site/pack/vendor/start/zpte-vim
+```
+
+### 方式三：手动拷贝 runtimepath
+
+把 `syntax/`、`ftdetect/`、`indent/` 三个目录拷入 `~/.vim/`（Neovim 为 `~/.config/nvim/`）：
+
+```bash
+cp -r syntax ftdetect indent ~/.vim/
+```
+
+打开 `*.zpte` 或 `*.zpte.htm` 文件即可自动生效（`:set filetype?` 应显示 `zpte`）。
+
+## 缩进行为
+
+`indentexpr=GetZpteIndent()`：上一行以块指令开标签（if/foreach/loop/switch/macro/block/cache/php/autoescape/when/custom-loop，未同行闭合）开头则 `+shiftwidth()`；当前行以闭标签 `<!--{/name}-->` 或分支标签（else/elseif/case/default/break-case/break-default/loop-else/foreach-else/for-else/else-when/end-when，含 `-` 修剪形态）开头则 `-shiftwidth()`。
+
+## 已知限制
+
+- php 块内容不做 PHP 嵌套高亮（透传）
+- 定界符为引擎默认形态（`<!--{ }-->` / `{ }` / `<!--{* *}-->`）；自定义定界符（`[% %]` 等）不在支持范围
+- is 测试整体映射 `Keyword`，测试类型未单独分色
+- 逻辑标签参数体不整体着色（避免与嵌套输出 / is 测试的匹配重叠），仅定界符、指令名、is 测试与嵌套输出着色
