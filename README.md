@@ -44,7 +44,7 @@ zpte-vim/
 | `\|` 管道与过滤器名 | `Operator` / `Function` | 过滤器参数（`:` 后）为 `String` |
 | literal / php 块 | 不着色 | 内容全部透传（contains=NONE），与引擎语义一致 |
 
-指令 / 过滤器 / is 类型清单与 `zpte-vscode/data/zpte.json` 数据源对齐（各自硬编码于语法规则，不复制数据文件）。
+指令 / 过滤器 / is 类型清单与 `zpte-vscode/server/data/zpte.json` 数据源对齐（各自硬编码于语法规则，不复制数据文件）。
 
 ## 安装
 

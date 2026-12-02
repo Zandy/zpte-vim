@@ -1,7 +1,7 @@
 " ============================================================================
 " ZPTE 模板语言语法高亮（Vim / Neovim）
 "
-" 语法形态对齐 php-template-engine/docs/syntax.md 与 zpte-vscode/data/zpte.json
+" 语法形态对齐 php-template-engine/docs/syntax.md 与 zpte-vscode/server/data/zpte.json
 " （指令 / 过滤器 / is 类型清单保持一致），对应引擎 v1.15.0 编辑器支持项（E9）。
 "
 " 语法元素：
