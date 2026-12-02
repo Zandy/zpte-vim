@@ -11,10 +11,10 @@ if exists('b:did_indent')
 endif
 let b:did_indent = 1
 
-setlocal indentexpr=GetZpteIndent()
+setlocal indentexpr=GetZPTEIndent()
 setlocal indentkeys=o,O,!^F
 
-if exists('*GetZpteIndent')
+if exists('*GetZPTEIndent')
   finish
 endif
 
@@ -23,7 +23,7 @@ let s:block_open = '\%(if\|foreach\|loop\|switch\|macro\|block\|cache\|php\|auto
 " 分支 / 提前闭合标签（本行需要 -1 级缩进）
 let s:branch_tag = '\%(-\?/\|-\?\%(else\|elseif\|case\|default\|break-case\|break-default\|loop-else\|foreach-else\|for-else\|else-when\|end-when\)\)'
 
-function! GetZpteIndent() abort
+function! GetZPTEIndent() abort
   " 参考上一非空行
   let l:lnum = prevnonblank(v:lnum - 1)
   if l:lnum == 0

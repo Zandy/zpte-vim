@@ -75,7 +75,7 @@ cp -r syntax ftdetect indent ~/.vim/
 
 ## 缩进行为
 
-`indentexpr=GetZpteIndent()`：上一行以块指令开标签（if/foreach/loop/switch/macro/block/cache/php/autoescape/when/custom-loop，未同行闭合）开头则 `+shiftwidth()`；当前行以闭标签 `<!--{/name}-->` 或分支标签（else/elseif/case/default/break-case/break-default/loop-else/foreach-else/for-else/else-when/end-when，含 `-` 修剪形态）开头则 `-shiftwidth()`。
+`indentexpr=GetZPTEIndent()`：上一行以块指令开标签（if/foreach/loop/switch/macro/block/cache/php/autoescape/when/custom-loop，未同行闭合）开头则 `+shiftwidth()`；当前行以闭标签 `<!--{/name}-->` 或分支标签（else/elseif/case/default/break-case/break-default/loop-else/foreach-else/for-else/else-when/end-when，含 `-` 修剪形态）开头则 `-shiftwidth()`。
 
 ## 已知限制
 
