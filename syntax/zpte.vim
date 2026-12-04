@@ -33,7 +33,8 @@ syn sync minlines=200
 " ----------------------------------------------------------------------------
 syn region zpteLogicTagOpen matchgroup=zpteDelimiter
   \ start=/<!--{-\?/ end=/-\?}-->/ keepend oneline
-  \ contains=zpteDirectiveName,zpteDirectiveNameShort,zpteIsTest,zpteOutput
+  \ contains=zpteDirectiveName,zpteDirectiveNameShort,zpteIsTest,zpteOutput,
+    \zpteLogicString,zpteKeyword
 syn region zpteLogicTagClose matchgroup=zpteDelimiter
   \ start=/<!--{\/-\?/ end=/-\?}-->/ keepend oneline
   \ contains=zpteDirectiveName,zpteDirectiveNameShort
@@ -67,6 +68,16 @@ syn match zpteLangKey contained /\%(LANG\s\+\)\@<=[a-zA-Z0-9_.\/-]\+/
 " ----------------------------------------------------------------------------
 syn match zpteIsTest contained
   \ /\<is\%(\s\+not\)\=\s\+\%(empty\|null\|array\|object\|int\|string\|bool\|float\|numeric\|callable\|scalar\)\>/
+
+" ----------------------------------------------------------------------------
+" 参数内结构关键字：as / with（loop/foreach/template 语义位置）
+" - 用空白边界（\s\zs ... \ze）避开 $as、->as、函数名等
+" - 引号字符串由 zpteLogicString 整段屏蔽（contains=NONE）
+" ----------------------------------------------------------------------------
+syn match zpteKeyword contained /\s\zs\%(as\)\ze\s/
+syn match zpteKeyword contained /\s\zs\%(with\)\ze\%(\s\|=\)/
+syn region zpteLogicString contained start=/"/ end=/" skip=/\\"/
+syn region zpteLogicString contained start=/'/ end=/'/ skip=/\\'/
 
 " ----------------------------------------------------------------------------
 " 指令名（全集对齐 data/zpte.json directives，含插件指令）
@@ -114,6 +125,8 @@ hi def link zpteDelimiter      Delimiter
 hi def link zpteDirectiveName      Keyword
 hi def link zpteDirectiveNameShort Keyword
 hi def link zpteIsTest         Keyword
+hi def link zpteKeyword        Keyword
+hi def link zpteLogicString    String
 hi def link zpteOutputVar      Identifier
 hi def link zpteOutputBuiltin  Number
 hi def link zpteOutputFunc     Function
