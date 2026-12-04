@@ -1,6 +1,6 @@
 # zpte-vim — ZPTE 模板语言的 Vim / Neovim 语法支持
 
-[Zandy PHP Template Engine](../php-template-engine) 是 Zandy_Template 模板引擎的模板语言（`<!--{if $x}-->…<!--{/if}-->` 逻辑标签 + `{$var|filter}` 输出）。本仓库为 **Vim / Neovim** 提供语法高亮、文件类型检测与块指令缩进，对应引擎 v1.15.0 的编辑器支持项（E9）。
+[Zandy PHP Template Engine](../php-template-engine) 是 Zandy_Template 模板引擎的模板语言（`<!--{if $x}-->…<!--{/if}-->` 逻辑标签 + `{$var|filter}` 输出）。本仓库为 **Vim / Neovim** 提供语法高亮、文件类型检测与块指令缩进，对应引擎 v1.17.x 的编辑器支持项（E9）。
 
 ## 推荐路径：Neovim 用户请直接接 LSP（业界标准）
 
