@@ -19,6 +19,15 @@ vim.lsp.start({ name = "zpte", cmd = { "/path/to/zpte-language-server/bin/zpte-l
 本仓库的 syntax/zpte.vim 面向 **Vim 8 传统生态**（无 LSP client 环境）的
 高亮兜底——语义能力请接 LSP。
 
+## 高亮回归
+
+```bash
+bash scripts/check-highlight.sh
+```
+
+覆盖：`loop ... as ...` / `template ... with ...` 关键字着色、引号字符串内
+不误判、`$as` / `$class` 等变量/标识符不误判。
+
 ## 仓库结构
 
 ```
