@@ -49,10 +49,12 @@ syn region zpteLogicTagClose matchgroup=zpteDelimiter
 " ----------------------------------------------------------------------------
 syn region zpteOutput matchgroup=zpteDelimiter
   \ start=/{/ end=/}/ keepend oneline
-  \ contains=zpteOutputVar,zpteOutputBuiltin,zpteOutputFunc,zpteLangKey,
+  \ contains=zpteOutputVar,zpteOutputBuiltin,zpteOutputFunc,zpteLangKey,zpteIcuKeyword,zpteIcuCount,
     \zpteConstName,zptePipe,zpteFilterName,zpteFilterArgs,zpteOutputString
 
 syn match zpteOutputVar contained /\$[^|}]*/
+syn keyword zpteIcuKeyword contained plural select
+syn match zpteIcuCount contained /#/
 syn keyword zpteOutputBuiltin contained time now
 syn keyword zpteOutputFunc contained date echo LANG
 syn match zpteConstName contained /[A-Z][A-Z0-9_]*/
@@ -85,7 +87,7 @@ syn region zpteLogicString contained start=/'/ end=/'/ skip=/\\'/
 " 故长名放后定义，天然抢占短名
 " ----------------------------------------------------------------------------
 syn match zpteDirectiveNameShort contained /\<\%(if\|for\|loop\|case\|break\|set\|php\|call\|when\|else\|macro\|block\|cache\|parent\|trans\)\>/
-syn match zpteDirectiveName contained /\<\%(elseif\|else-when\|end-when\|loop-else\|foreach-else\|for-else\|break-case\|break-default\|literal\|template\|include\|include_once\|autoescape\|extends\|custom-loop\|date-format\|debug-info\|seo_meta\|seo_og\|seo_jsonld\|foreach\|switch\|default\|continue\)\>/
+syn match zpteDirectiveName contained /\<\%(elseif\|else-when\|end-when\|loop-else\|foreach-else\|for-else\|break-case\|break-default\|literal\|template\|include\|include_once\|autoescape\|extends\|custom-loop\|date-format\|debug-info\|seo_meta\|seo_og\|seo_jsonld\|foreach\|switch\|default\|continue\|component\|slot\|embed\|debug-bar\)\>/
 
 " ----------------------------------------------------------------------------
 " literal 字面块：内容全部透传（contains=NONE，不解析任何模板语法）
