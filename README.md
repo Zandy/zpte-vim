@@ -5,7 +5,7 @@ English | [中文](#zpte-vim--zpte-模板语言的-vim--neovim-语法支持)
 [Zandy PHP Template Engine](../php-template-engine) is the template language of the
 Zandy_Template engine (`<!--{if $x}-->…<!--{/if}-->` logic tags + `{$var|filter}` output).
 This repo provides **Vim / Neovim** syntax highlighting, file type detection and block directive
-indentation, corresponding to engine v1.17.x's editor support item (E9).
+indentation, corresponding to engine v1.20.x's editor support item (E9; v1.19 component/ICU syntax and v1.20 offset are covered).
 
 ## Recommended Path: Neovim Users Should Go Straight to LSP (the Industry Standard)
 
@@ -67,16 +67,16 @@ data source (each hardcoded in the syntax rules, not copying the data file).
 ### Option 1: vim-plug
 
 ```vim
-Plug 'zandy/zpte-vim'
+Plug 'Zandy/zpte-vim'
 ```
 
 ### Option 2: Native Package Management (Vim 8+ / Neovim)
 
 ```bash
 # Vim
-git clone https://github.com/zandy/zpte-vim ~/.vim/pack/vendor/start/zpte-vim
+git clone https://github.com/Zandy/zpte-vim ~/.vim/pack/vendor/start/zpte-vim
 # Neovim
-git clone https://github.com/zandy/zpte-vim ~/.local/share/nvim/site/pack/vendor/start/zpte-vim
+git clone https://github.com/Zandy/zpte-vim ~/.local/share/nvim/site/pack/vendor/start/zpte-vim
 ```
 
 ### Option 3: Manually Copy into runtimepath
@@ -114,7 +114,7 @@ else-when/end-when, including `-` trim forms), `-shiftwidth()`.
 
 # zpte-vim — ZPTE 模板语言的 Vim / Neovim 语法支持
 
-[Zandy PHP Template Engine](../php-template-engine) 是 Zandy_Template 模板引擎的模板语言（`<!--{if $x}-->…<!--{/if}-->` 逻辑标签 + `{$var|filter}` 输出）。本仓库为 **Vim / Neovim** 提供语法高亮、文件类型检测与块指令缩进，对应引擎 v1.17.x 的编辑器支持项（E9）。
+[Zandy PHP Template Engine](../php-template-engine) 是 Zandy_Template 模板引擎的模板语言（`<!--{if $x}-->…<!--{/if}-->` 逻辑标签 + `{$var|filter}` 输出）。本仓库为 **Vim / Neovim** 提供语法高亮、文件类型检测与块指令缩进，对应引擎 v1.20.x 的编辑器支持项（E9；v1.19 组件/ICU 语法 + v1.20 offset 已覆盖）。
 
 ## 推荐路径：Neovim 用户请直接接 LSP（业界标准）
 
@@ -174,16 +174,16 @@ zpte-vim/
 ### 方式一：vim-plug
 
 ```vim
-Plug 'zandy/zpte-vim'
+Plug 'Zandy/zpte-vim'
 ```
 
 ### 方式二：原生包管理（Vim 8+ / Neovim）
 
 ```bash
 # Vim
-git clone https://github.com/zandy/zpte-vim ~/.vim/pack/vendor/start/zpte-vim
+git clone https://github.com/Zandy/zpte-vim ~/.vim/pack/vendor/start/zpte-vim
 # Neovim
-git clone https://github.com/zandy/zpte-vim ~/.local/share/nvim/site/pack/vendor/start/zpte-vim
+git clone https://github.com/Zandy/zpte-vim ~/.local/share/nvim/site/pack/vendor/start/zpte-vim
 ```
 
 ### 方式三：手动拷贝 runtimepath
