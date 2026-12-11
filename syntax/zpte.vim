@@ -53,7 +53,7 @@ syn region zpteOutput matchgroup=zpteDelimiter
     \zpteConstName,zptePipe,zpteFilterName,zpteFilterArgs,zpteOutputString
 
 syn match zpteOutputVar contained /\$[^|}]*/
-syn keyword zpteIcuKeyword contained plural select
+syn keyword zpteIcuKeyword contained plural select offset
 syn match zpteIcuCount contained /#/
 syn keyword zpteOutputBuiltin contained time now
 syn keyword zpteOutputFunc contained date echo LANG
