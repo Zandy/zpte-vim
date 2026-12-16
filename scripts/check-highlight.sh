@@ -25,6 +25,9 @@ cat > "$TMP/t.zpte" <<'EOF'
 {$fn(1,2)}
 {$obj->method(1,2)}
 {$arr['a,b']}
+{$arr['a, plural']}
+{$arr['x, select']}
+{$arr["o, offset:1"]}
 EOF
 
 # ----------------------------------------------------------------------------
@@ -120,6 +123,12 @@ call add(out, 'comma-method-tail=' . s:Name(12, '2', 1))
 call add(out, 'comma-method-close=' . s:Name(12, ')', 1))
 call add(out, 'comma-str-tail=' . s:Name(13, 'b', 1))
 call add(out, 'comma-str-close=' . s:Name(13, ']', 1))
+call add(out, 'quoted-plural-keyword=' . s:Name(14, 'plural', 1))
+call add(out, 'quoted-plural-close=' . s:Name(14, ']', 1))
+call add(out, 'quoted-select-keyword=' . s:Name(15, 'select', 1))
+call add(out, 'quoted-select-close=' . s:Name(15, ']', 1))
+call add(out, 'quoted-offset-keyword=' . s:Name(16, 'offset', 1))
+call add(out, 'quoted-offset-close=' . s:Name(16, ']', 1))
 
 execute 'edit ' . fnameescape(tmp . '/f.zpte')
 unlet! b:current_syntax
@@ -177,6 +186,12 @@ comma-method-tail=zpteOutputVar
 comma-method-close=zpteOutputVar
 comma-str-tail=zpteOutputVar
 comma-str-close=zpteOutputVar
+quoted-plural-keyword=zpteOutputVar
+quoted-plural-close=zpteOutputVar
+quoted-select-keyword=zpteOutputVar
+quoted-select-close=zpteOutputVar
+quoted-offset-keyword=zpteOutputVar
+quoted-offset-close=zpteOutputVar
 fence-in-backtick=zpteFence
 fence-tilde-inside-backtick=zpteFence
 fence-close-backtick=zpteDelimiter
