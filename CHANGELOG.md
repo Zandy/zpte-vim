@@ -1,0 +1,16 @@
+# Changelog
+
+## 0.2.2（2026-12-16）
+
+- 缩进补齐：`indent/zpte.vim` 开块指令新增 `for` / `component` / `embed` / `slot`，
+  块内缩进 +2，对应闭合标签回到块首列
+- `props` 与组件属性高亮：`props` 加入指令名集合；指令名匹配锚定标签首词，
+  区分片段 `cache` 指令与组件 `cache` / `cache-key` / `cache-tags` / `defer` 属性，避免误染
+- ICU 与字符串隔离高亮：新增 `zpteIcuBranch` 分支区及 `zpteIcuKeyword` / `zpteIcuCount`
+  配色链接；`zpteOutputVar` 仅在逗号后接 `plural` / `select` / `offset` 时止步，
+  且通过 `skip` 整体隔离引号字符串，函数实参、方法调用与数组下标（含 `'a, plural'` 等）完整着色
+- 代码栅栏配对：反引号与波浪线栅栏按同字符配对，闭合长度不短于开启长度且行尾仅允许空白，
+  栅栏内模板指令不再触发高亮
+- Neovim 接入修正：README 中英双语移除空钩子与无用的 `require("lspconfig")`，
+  改为纯 `vim.lsp.start` 手动注册并将 `filetypes` 收敛为 `{ "zpte" }`；引擎基线更新至 v1.22.0
+- 回归脚本 `scripts/check-highlight.sh` 扩充高亮、缩进与 README 接入三类机械断言
