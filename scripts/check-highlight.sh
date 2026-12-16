@@ -9,7 +9,7 @@ trap 'rm -rf "$TMP"' EXIT
 
 # ----------------------------------------------------------------------------
 # 高亮夹具：关键字 / 字符串保护区 / props / cache 指令与组件 cache 属性 /
-# ICU 复数选择块
+# 组件 defer 属性 / ICU 复数选择块 / 含逗号普通 PHP 输出
 # ----------------------------------------------------------------------------
 cat > "$TMP/t.zpte" <<'EOF'
 <!--{loop $rows as $row}-->x<!--{/loop}-->
@@ -22,6 +22,9 @@ cat > "$TMP/t.zpte" <<'EOF'
 <!--{component name="card.htm" cache="3600" cache-key="k" cache-tags="t" defer}-->
 {$n, plural, offset:1 =0 {none} one {# item} other {# items}}
 {$g, select, male {he} other {#}}
+{$fn(1,2)}
+{$obj->method(1,2)}
+{$arr['a,b']}
 EOF
 
 # ----------------------------------------------------------------------------
@@ -101,6 +104,7 @@ call add(out, 'component=' . s:Name(8, 'component', 1))
 call add(out, 'component-cache-attr=' . s:Name(8, 'cache=', 1))
 call add(out, 'component-cache-key-attr=' . s:Name(8, 'cache-key', 1))
 call add(out, 'component-cache-tags-attr=' . s:Name(8, 'cache-tags', 1))
+call add(out, 'component-defer-attr=' . s:Name(8, 'defer', 1))
 call add(out, 'icu-var=' . s:Name(9, '\$n', 1))
 call add(out, 'icu-plural=' . s:Name(9, 'plural', 1))
 call add(out, 'icu-plural-link=' . s:Resolved(9, 'plural', 1))
@@ -110,6 +114,12 @@ call add(out, 'icu-count-link=' . s:Resolved(9, '#', 1))
 call add(out, 'icu-select=' . s:Name(10, 'select', 1))
 call add(out, 'icu-select-link=' . s:Resolved(10, 'select', 1))
 call add(out, 'icu-select-count=' . s:Name(10, '#', 1))
+call add(out, 'comma-fn-tail=' . s:Name(11, '2', 1))
+call add(out, 'comma-fn-close=' . s:Name(11, ')', 1))
+call add(out, 'comma-method-tail=' . s:Name(12, '2', 1))
+call add(out, 'comma-method-close=' . s:Name(12, ')', 1))
+call add(out, 'comma-str-tail=' . s:Name(13, 'b', 1))
+call add(out, 'comma-str-close=' . s:Name(13, ']', 1))
 
 execute 'edit ' . fnameescape(tmp . '/f.zpte')
 unlet! b:current_syntax
@@ -151,6 +161,7 @@ component=zpteDirectiveName
 component-cache-attr=zpteLogicTagOpen
 component-cache-key-attr=zpteLogicTagOpen
 component-cache-tags-attr=zpteLogicTagOpen
+component-defer-attr=zpteLogicTagOpen
 icu-var=zpteOutputVar
 icu-plural=zpteIcuKeyword
 icu-plural-link=Keyword
@@ -160,6 +171,12 @@ icu-count-link=Number
 icu-select=zpteIcuKeyword
 icu-select-link=Keyword
 icu-select-count=zpteIcuCount
+comma-fn-tail=zpteOutputVar
+comma-fn-close=zpteOutputVar
+comma-method-tail=zpteOutputVar
+comma-method-close=zpteOutputVar
+comma-str-tail=zpteOutputVar
+comma-str-close=zpteOutputVar
 fence-in-backtick=zpteFence
 fence-tilde-inside-backtick=zpteFence
 fence-close-backtick=zpteDelimiter

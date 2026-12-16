@@ -41,7 +41,8 @@ syn region zpteLogicTagClose matchgroup=zpteDelimiter
 
 " ----------------------------------------------------------------------------
 " 输出：{...}
-" - zpteOutputVar：{$...} 变量 / PHP 表达式直通（遇逗号止步，避免整吞 ICU 操作段）
+" - zpteOutputVar：{$...} 变量 / PHP 表达式直通（仅当逗号后接 ICU 操作关键字时止步，
+"   普通括号实参 / 数组下标 / 方法调用中的逗号照常着色）
 " - zpteOutputBuiltin：{time} / {now}（syn keyword 同位优先于 match，不会撞常量）
 " - zpteOutputFunc：{date} / {echo} / {LANG}
 " - zpteConstName：{CONST_NAME} 全大写常量
@@ -54,7 +55,7 @@ syn region zpteOutput matchgroup=zpteDelimiter
   \ contains=zpteOutputVar,zpteOutputBuiltin,zpteOutputFunc,zpteLangKey,zpteIcuKeyword,zpteIcuCount,
     \zpteIcuBranch,zpteConstName,zptePipe,zpteFilterName,zpteFilterArgs,zpteOutputString
 
-syn match zpteOutputVar contained /\$[^|},]*/
+syn match zpteOutputVar contained /\$\%([^|},]\|,\%(\s*\%(plural\|select\|offset\)\>\)\@!\)*/
 syn region zpteIcuBranch contained start=/{/ end=/}/ contains=zpteIcuCount
 syn keyword zpteIcuKeyword contained plural select offset
 syn match zpteIcuCount contained /#/

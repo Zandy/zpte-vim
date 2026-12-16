@@ -55,7 +55,7 @@ zpte-vim/
 | Logic tag delimiters `<!--{` `}-->` | `Delimiter` | Includes the `-` whitespace-trim modifier |
 | Directive names (full set: if/loop/…/cache/component/props etc.) | `Keyword` | Multi-segment names (loop-else etc.) take the longest match; only the leading tag word is colored, so component `cache` / `cache-key` / `cache-tags` attributes are not mistaken for the fragment `cache` directive |
 | is test `is [not] <type>` | `Keyword` | All 11 types matched whole-word; island/is_open not misjudged |
-| Output variable `{$expr}` | `Identifier` | Can be nested inside logic tag args (e.g. seo_meta); stops before `,` so ICU operations are not swallowed |
+| Output variable `{$expr}` | `Identifier` | Can be nested inside logic tag args (e.g. seo_meta); stops before `,` only when followed by an ICU keyword, so ordinary commas in calls/arrays keep coloring |
 | ICU plural/select `{$n, plural, offset:1 …}` | `Keyword` / `Number` | `plural` / `select` / `offset` are `Keyword`; `#` is `Number`; branch braces stay inside the output region |
 | `{time}` / `{now}` | `Number` | syn keyword, same position takes priority over constant matching |
 | `{date}` / `{echo}` / `{LANG}` | `Function` | The format string of `{date "fmt"}` is `String` |
@@ -168,7 +168,7 @@ zpte-vim/
 | 逻辑标签定界符 `<!--{` `}-->` | `Delimiter` | 含 `-` 空白修剪修饰符 |
 | 指令名（if/loop/…/cache/component/props 全集） | `Keyword` | 多段名（loop-else 等）取最长匹配；只着色标签首词，组件 `cache` / `cache-key` / `cache-tags` 属性不误判为片段 `cache` 指令 |
 | is 测试 `is [not] <类型>` | `Keyword` | 11 种类型整词识别，island/is_open 不误判 |
-| 输出变量 `{$expr}` | `Identifier` | 可嵌套在逻辑标签参数内（如 seo_meta）；遇逗号止步，不吞 ICU 操作段 |
+| 输出变量 `{$expr}` | `Identifier` | 可嵌套在逻辑标签参数内（如 seo_meta）；仅当逗号后接 ICU 关键字时止步，普通调用/数组中的逗号保持着色 |
 | ICU 复数/选择块 `{$n, plural, offset:1 …}` | `Keyword` / `Number` | `plural` / `select` / `offset` 为 `Keyword`，`#` 为 `Number`；分支花括号收在输出区内 |
 | `{time}` / `{now}` | `Number` | syn keyword，同位优先于常量匹配 |
 | `{date}` / `{echo}` / `{LANG}` | `Function` | `{date "fmt"}` 的格式串为 `String` |
