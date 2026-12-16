@@ -1,9 +1,9 @@
 " ============================================================================
 " ZPTE 模板语言缩进（Vim / Neovim）
 "
-" 简单形态：块指令开标签（if/foreach/loop/switch/macro/block + cache/php/
-" autoescape/when/custom-loop）使下一行 +1 级缩进；当前行为闭标签
-" （<!--{/name}-->）或分支标签（else/elseif/case/default/loop-else 等）时 -1 级。
+" 简单形态：块指令开标签（if/foreach/for/loop/switch/macro/block + cache/php/
+" autoescape/when/custom-loop + component/embed/slot）使下一行 +1 级缩进；
+" 当前行为闭标签（<!--{/name}-->）或分支标签（else/elseif/case/default/loop-else 等）时 -1 级。
 " ============================================================================
 
 if exists('b:did_indent')
@@ -19,7 +19,7 @@ if exists('*GetZPTEIndent')
 endif
 
 " 块指令名清单（开块标签）
-let s:block_open = '\%(if\|foreach\|loop\|switch\|macro\|block\|cache\|php\|autoescape\|when\|custom-loop\)'
+let s:block_open = '\%(if\|foreach\|for\|loop\|switch\|macro\|block\|cache\|php\|autoescape\|when\|custom-loop\|component\|embed\|slot\)'
 " 分支 / 提前闭合标签（本行需要 -1 级缩进）
 let s:branch_tag = '\%(-\?/\|-\?\%(else\|elseif\|case\|default\|break-case\|break-default\|loop-else\|foreach-else\|for-else\|else-when\|end-when\)\)'
 

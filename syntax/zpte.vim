@@ -2,7 +2,7 @@
 " ZPTE 模板语言语法高亮（Vim / Neovim）
 "
 " 语法形态对齐 php-template-engine/docs/syntax.md 与 zpte-vscode/server/data/zpte.json
-" （指令 / 过滤器 / is 类型清单保持一致），对应引擎 v1.15.0 编辑器支持项（E9）。
+" （指令 / 过滤器 / is 类型清单保持一致），对应引擎 v1.22.0 编辑器支持项（E9）。
 "
 " 语法元素：
 "   - 逻辑标签区：<!--{ 指令名 参数 }-->（含 - 空白修剪修饰符）
@@ -41,18 +41,21 @@ syn region zpteLogicTagClose matchgroup=zpteDelimiter
 
 " ----------------------------------------------------------------------------
 " 输出：{...}
-" - zpteOutputVar：{$...} 变量 / PHP 表达式直通
+" - zpteOutputVar：{$...} 变量 / PHP 表达式直通（遇逗号止步，避免整吞 ICU 操作段）
 " - zpteOutputBuiltin：{time} / {now}（syn keyword 同位优先于 match，不会撞常量）
 " - zpteOutputFunc：{date} / {echo} / {LANG}
 " - zpteConstName：{CONST_NAME} 全大写常量
 " - zpteFilterName / zpteFilterArgs：|filter:args 过滤器链（引号参数含 | 不切断）
+" - zpteIcuKeyword / zpteIcuCount / zpteIcuBranch：ICU 复数/选择块的操作关键字、
+"   # 占位符与分支体（分支花括号内收，避免首个 } 截断外层输出区）
 " ----------------------------------------------------------------------------
 syn region zpteOutput matchgroup=zpteDelimiter
   \ start=/{/ end=/}/ keepend oneline
   \ contains=zpteOutputVar,zpteOutputBuiltin,zpteOutputFunc,zpteLangKey,zpteIcuKeyword,zpteIcuCount,
-    \zpteConstName,zptePipe,zpteFilterName,zpteFilterArgs,zpteOutputString
+    \zpteIcuBranch,zpteConstName,zptePipe,zpteFilterName,zpteFilterArgs,zpteOutputString
 
-syn match zpteOutputVar contained /\$[^|}]*/
+syn match zpteOutputVar contained /\$[^|},]*/
+syn region zpteIcuBranch contained start=/{/ end=/}/ contains=zpteIcuCount
 syn keyword zpteIcuKeyword contained plural select offset
 syn match zpteIcuCount contained /#/
 syn keyword zpteOutputBuiltin contained time now
@@ -86,8 +89,10 @@ syn region zpteLogicString contained start=/'/ end=/'/ skip=/\\'/
 " 多段名（loop-else 等）与单词名（loop）同位时「定义靠后者优先」，
 " 故长名放后定义，天然抢占短名
 " ----------------------------------------------------------------------------
-syn match zpteDirectiveNameShort contained /\<\%(if\|for\|loop\|case\|break\|set\|php\|call\|when\|else\|macro\|block\|cache\|parent\|trans\)\>/
-syn match zpteDirectiveName contained /\<\%(elseif\|else-when\|end-when\|loop-else\|foreach-else\|for-else\|break-case\|break-default\|literal\|template\|include\|include_once\|autoescape\|extends\|custom-loop\|date-format\|debug-info\|seo_meta\|seo_og\|seo_jsonld\|foreach\|switch\|default\|continue\|component\|slot\|embed\|debug-bar\)\>/
+" 指令名只匹配标签首词（<!--{ 或 <!--{/ 之后，允许修剪 - 与首部空白），
+" 避免组件 cache / cache-key / cache-tags 属性被当作片段 cache 指令着色
+syn match zpteDirectiveNameShort contained /\%(<!--{[-\/]\{0,2\}\s*\)\@<=\%(if\|for\|loop\|case\|break\|set\|php\|call\|when\|else\|macro\|block\|cache\|parent\|trans\)\>/
+syn match zpteDirectiveName contained /\%(<!--{[-\/]\{0,2\}\s*\)\@<=\%(elseif\|else-when\|end-when\|loop-else\|foreach-else\|for-else\|break-case\|break-default\|literal\|template\|include\|include_once\|autoescape\|extends\|custom-loop\|date-format\|debug-info\|seo_meta\|seo_og\|seo_jsonld\|foreach\|switch\|default\|continue\|component\|slot\|embed\|props\|debug-bar\)\>/
 
 " ----------------------------------------------------------------------------
 " literal 字面块：内容全部透传（contains=NONE，不解析任何模板语法）
@@ -110,13 +115,15 @@ syn region zptePhpBlock matchgroup=zpteDelimiter
 syn region zpteComment start=/<!--{\*/ end=/\*}-->/ keepend
 
 " ----------------------------------------------------------------------------
-" markdown 代码栅栏展示上下文（v1.17.0）
+" markdown 代码栅栏展示上下文（v1.17.0；同字符、闭合长度 ≥ 开启）
 " 栅栏内指令/输出逐字不解析（与引擎 literal 化语义一致）。
 " 定义顺序最后 = 同位置最高优先（压过逻辑标签/输出的起始匹配）；
-" contains=NONE → 内容零高亮。闭合 = 行首同族栅栏标记（行内仅空白）
+" contains=NONE → 内容零高亮。闭合 = 行首同字符栅栏标记且长度 ≥ 开启（行内仅空白）
 " ----------------------------------------------------------------------------
 syn region zpteFence matchgroup=zpteDelimiter
-  \ start=/^[ \t]*\(`\{3,}\|~\{3,}\).*/ end=/^[ \t]*\(`\{3,}\|~\{3,}\)[ \t]*$/ contains=NONE
+  \ start=/^[ \t]*\z(`\{3,}\).*/ end=/^[ \t]*\z1`*[ \t]*$/ contains=NONE
+syn region zpteFence matchgroup=zpteDelimiter
+  \ start=/^[ \t]*\z(\~\{3,}\).*/ end=/^[ \t]*\z1\~*[ \t]*$/ contains=NONE
 hi def link zpteFence Text
 
 " ----------------------------------------------------------------------------
@@ -130,6 +137,8 @@ hi def link zpteIsTest         Keyword
 hi def link zpteKeyword        Keyword
 hi def link zpteLogicString    String
 hi def link zpteOutputVar      Identifier
+hi def link zpteIcuKeyword     Keyword
+hi def link zpteIcuCount       Number
 hi def link zpteOutputBuiltin  Number
 hi def link zpteOutputFunc     Function
 hi def link zpteLangKey        String
