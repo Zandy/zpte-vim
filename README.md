@@ -96,6 +96,11 @@ cp -r syntax ftdetect indent ~/.vim/
 Open a `*.zpte` or `*.zpte.htm` file and it takes effect automatically (`:set filetype?` should
 show `zpte`).
 
+**Template suffix recommendation**: use **`.zpte.htm`** for new templates (previewable directly as
+HTML in a browser, with a dedicated file type); **`.zpte`** is also supported for pure IDE projects;
+plain `.htm` is kept for backward compatibility and is not taken over by `ftdetect` (run
+`:set filetype=zpte` manually or add your own autocommand if needed).
+
 ## Indent Behavior
 
 `indentexpr=GetZPTEIndent()`: if the previous line starts with a block directive open tag
@@ -205,6 +210,10 @@ cp -r syntax ftdetect indent ~/.vim/
 ```
 
 打开 `*.zpte` 或 `*.zpte.htm` 文件即可自动生效（`:set filetype?` 应显示 `zpte`）。
+
+**模板后缀推荐**：新增模板推荐 **`.zpte.htm`**（浏览器可直接以 HTML 预览 + 专属文件类型）；
+纯 IDE 项目也可用 **`.zpte`**；普通 `.htm` 保留向后兼容，`ftdetect` 不主动接管（如需可手动
+`:set filetype=zpte` 或自行添加 autocmd）。
 
 ## 缩进行为
 

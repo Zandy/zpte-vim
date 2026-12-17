@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- README 中英双语补充模板后缀推荐：新增模板推荐 `.zpte.htm`（浏览器可直接预览 + 专属文件类型），
+  `.zpte` 适合纯 IDE 项目，普通 `.htm` 保留向后兼容且 `ftdetect` 不主动接管
+
 ## 0.2.2（2026-12-16）
 
 - 缩进补齐：`indent/zpte.vim` 开块指令新增 `for` / `component` / `embed` / `slot`，
