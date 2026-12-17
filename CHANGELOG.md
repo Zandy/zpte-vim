@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.3（2026-12-17）
 
 - README 中英双语补充模板后缀推荐：新增模板推荐 `.zpte.htm`（浏览器可直接预览 + 专属文件类型），
   `.zpte` 适合纯 IDE 项目，普通 `.htm` 保留向后兼容且 `ftdetect` 不主动接管
