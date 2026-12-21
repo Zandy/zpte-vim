@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.4（2026-12-21）
+
+- 修复真实 Vim 启动报 `E475`/`E402` 并中断后续语法规则的问题：`syntax/zpte.vim` 中双引号
+  `zpteLogicString` 区域的 `end=/"` 少写结束斜杠，修正为 `end=/"/`；真实 Vim 9.2 启动加载
+  `syntax/zpte.vim` 不再报错，双引号字符串内的 `as` 等关键字被正确隔离
+- `scripts/check-highlight.sh` 增加加载源码后的 `v:errmsg` 断言与双引号字符串夹具
+  （验证 `<!--{set $x="with as"}-->` 字符串区隔离），防止同类语法错误漏检
+
 ## 0.2.3（2026-12-17）
 
 - README 中英双语补充模板后缀推荐：新增模板推荐 `.zpte.htm`（浏览器可直接预览 + 专属文件类型），

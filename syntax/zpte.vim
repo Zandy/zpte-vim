@@ -86,7 +86,7 @@ syn match zpteIsTest contained
 " ----------------------------------------------------------------------------
 syn match zpteKeyword contained /\s\zs\%(as\)\ze\s/
 syn match zpteKeyword contained /\s\zs\%(with\)\ze\%(\s\|=\)/
-syn region zpteLogicString contained start=/"/ end=/" skip=/\\"/
+syn region zpteLogicString contained start=/"/ end=/"/ skip=/\\"/
 syn region zpteLogicString contained start=/'/ end=/'/ skip=/\\'/
 
 " ----------------------------------------------------------------------------

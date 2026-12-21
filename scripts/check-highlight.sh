@@ -28,6 +28,7 @@ cat > "$TMP/t.zpte" <<'EOF'
 {$arr['a, plural']}
 {$arr['x, select']}
 {$arr["o, offset:1"]}
+<!--{set $x="with as"}-->
 EOF
 
 # ----------------------------------------------------------------------------
@@ -94,7 +95,9 @@ endfunction
 
 execute 'edit ' . fnameescape(tmp . '/t.zpte')
 set nomore
+let v:errmsg = ''
 execute 'source ' . fnameescape(root . '/syntax/zpte.vim')
+call add(out, 'source-errmsg=' . v:errmsg)
 
 call add(out, 'as=' . s:At(1, 17))
 call add(out, 'with=' . s:At(2, 25))
@@ -129,10 +132,14 @@ call add(out, 'quoted-select-keyword=' . s:Name(15, 'select', 1))
 call add(out, 'quoted-select-close=' . s:Name(15, ']', 1))
 call add(out, 'quoted-offset-keyword=' . s:Name(16, 'offset', 1))
 call add(out, 'quoted-offset-close=' . s:Name(16, ']', 1))
+call add(out, 'string-double-open=' . s:At(17, 14))
+call add(out, 'string-double-as=' . s:Name(17, 'as', 1))
 
 execute 'edit ' . fnameescape(tmp . '/f.zpte')
 unlet! b:current_syntax
+let v:errmsg = ''
 execute 'source ' . fnameescape(root . '/syntax/zpte.vim')
+call add(out, 'source-errmsg-fence=' . v:errmsg)
 
 call add(out, 'fence-in-backtick=' . s:At(2, 1))
 call add(out, 'fence-tilde-inside-backtick=' . s:At(3, 1))
@@ -159,6 +166,7 @@ ZPTE_VIM_ROOT="$ROOT" ZPTE_VIM_TMP="$TMP" \
   vim -Nu NONE -n -es -c "source $TMP/check.vim" -c "qa!" </dev/null || true
 
 cat > "$TMP/expected" <<'EOF'
+source-errmsg=
 as=zpteKeyword
 with=zpteKeyword
 string=zpteLogicString
@@ -192,6 +200,9 @@ quoted-select-keyword=zpteOutputVar
 quoted-select-close=zpteOutputVar
 quoted-offset-keyword=zpteOutputVar
 quoted-offset-close=zpteOutputVar
+string-double-open=zpteLogicString
+string-double-as=zpteLogicString
+source-errmsg-fence=
 fence-in-backtick=zpteFence
 fence-tilde-inside-backtick=zpteFence
 fence-close-backtick=zpteDelimiter
